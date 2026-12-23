@@ -2,22 +2,18 @@ package fr.kaitomomota.discordbotbase.core.commands.impl.fun;
 
 import fr.kaitomomota.discordbotbase.core.commands.ICommand;
 import fr.kaitomomota.discordbotbase.core.commands.categories.Category;
-import net.dv8tion.jda.api.entities.Guild;
-import net.dv8tion.jda.api.entities.Member;
-import net.dv8tion.jda.api.entities.Message;
-import net.dv8tion.jda.api.entities.MessageChannel;
-import net.dv8tion.jda.api.entities.User;
+import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 
 public class HeyCommand implements ICommand {
 
 	@Override
-	public String[] getNames() {
-		return new String[] {"hey", "hello"};
+	public String getName() {
+		return "hey";
 	}
 
 	@Override
-	public void execute(MessageChannel channel, String[] args, User user, Member member, Message message, Guild guild) {
-		channel.sendMessage("Hello you !").queue();
+	public String getDescription() {
+		return "Say hello to the bot";
 	}
 
 	@Override
@@ -26,8 +22,13 @@ public class HeyCommand implements ICommand {
 	}
 
 	@Override
-	public String getUsage() {
-		return "hey";
+	public void execute(SlashCommandInteractionEvent event) {
+		event.reply("Hello you !").queue();
+	}
+
+	@Override
+	public boolean isUsableEverywhere() {
+		return true;
 	}
 
 }

@@ -1,5 +1,11 @@
-# Ignore Gradle project-specific cache directory
 .gradle
-
-# Ignore Gradle build output directory
 build
+bin
+out
+log
+.idea
+*.iml
+.classpath
+.project
+.settings
+config.json
