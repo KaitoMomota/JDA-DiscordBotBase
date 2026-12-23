@@ -2,6 +2,8 @@ package fr.kaitomomota.discordbotbase.core.commands.impl.fun;
 
 import fr.kaitomomota.discordbotbase.core.commands.ICommand;
 import fr.kaitomomota.discordbotbase.core.commands.categories.Category;
+import fr.kaitomomota.discordbotbase.core.interactions.impl.buttons.HeyButton;
+import net.dv8tion.jda.api.components.actionrow.ActionRow;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 
 public class HeyCommand implements ICommand {
@@ -23,7 +25,7 @@ public class HeyCommand implements ICommand {
 
 	@Override
 	public void execute(SlashCommandInteractionEvent event) {
-		event.reply("Hello you !").queue();
+		event.reply("Hello you !").addComponents(ActionRow.of(HeyButton.create(event.getUser()))).queue();
 	}
 
 	@Override

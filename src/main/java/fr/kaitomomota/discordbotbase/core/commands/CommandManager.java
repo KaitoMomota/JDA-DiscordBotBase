@@ -5,6 +5,8 @@ import java.util.List;
 
 import fr.kaitomomota.discordbotbase.core.commands.categories.Category;
 import fr.kaitomomota.discordbotbase.core.commands.impl.fun.HeyCommand;
+import fr.kaitomomota.discordbotbase.core.commands.impl.utils.HelpCommand;
+import fr.kaitomomota.discordbotbase.core.commands.impl.utils.SuggestCommand;
 import net.dv8tion.jda.api.interactions.InteractionContextType;
 import net.dv8tion.jda.api.interactions.IntegrationType;
 import net.dv8tion.jda.api.interactions.commands.build.CommandData;
@@ -17,6 +19,9 @@ public class CommandManager {
 
 	public void registerCommands() {
 		commands.add(new HeyCommand());
+
+		commands.add(new HelpCommand());
+		commands.add(new SuggestCommand());
 	}
 
 	public List<ICommand> getCommands() {

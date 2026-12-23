@@ -7,6 +7,7 @@ import fr.kaitomomota.discordbotbase.api.data.JSONConfig;
 import fr.kaitomomota.discordbotbase.api.logger.Logger;
 import fr.kaitomomota.discordbotbase.core.commands.CommandManager;
 import fr.kaitomomota.discordbotbase.core.consts.Consts;
+import fr.kaitomomota.discordbotbase.core.interactions.InteractionManager;
 import fr.kaitomomota.discordbotbase.core.listeners.ListenerManager;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
@@ -20,6 +21,7 @@ public class DiscordBot {
 	private JDA jda;
 
 	private final CommandManager commandManager = new CommandManager();
+	private final InteractionManager interactionManager = new InteractionManager();
 	private final ListenerManager listenerManager = new ListenerManager();
 
 	public static void main(String[] args) {
@@ -29,6 +31,7 @@ public class DiscordBot {
 	public DiscordBot() {
 		instance = this;
 		commandManager.registerCommands();
+		interactionManager.registerInteractions();
 		listenerManager.registerListeners();
 	}
 
@@ -97,6 +100,10 @@ public class DiscordBot {
 
 	public CommandManager getCommandManager() {
 		return commandManager;
+	}
+
+	public InteractionManager getInteractionManager() {
+		return interactionManager;
 	}
 
 }
